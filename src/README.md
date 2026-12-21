@@ -25,12 +25,25 @@ A super simple FastAPI application that allows students to view and sign up for 
    - API documentation: http://localhost:8000/docs
    - Alternative documentation: http://localhost:8000/redoc
 
+## Running the API tests
+
+Install the project dependencies, then run the pytest suite from the repository root:
+
+```
+pip install -r requirements.txt
+pytest
+```
+
+The tests use FastAPI's test client and isolate changes to the in-memory activity
+data so they do not affect each other.
+
 ## API Endpoints
 
 | Method | Endpoint                                                          | Description                                                         |
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| DELETE | `/activities/{activity_name}/participants?email=student@mergington.edu` | Remove a participant from an activity |
 
 ## Data Model
 
